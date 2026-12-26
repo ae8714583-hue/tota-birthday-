@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>كل سنة وأنتي طيبة يا توتا</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at top,#ff5fa2,#7a1146);font-family:system-ui,-apple-system,sans-serif;color:#fff;overflow:hidden}
+    .card{position:relative;z-index:2;max-width:520px;margin:20px;padding:28px 22px;border-radius:24px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+    h1{margin:0 0 12px;font-size:26px}
+    button{border:0;border-radius:999px;padding:14px 26px;font-size:18px;font-weight:700;cursor:pointer;background:#fff;color:#9d174d}
+    .msg{display:none;margin-top:20px;line-height:1.9;font-size:18px;text-align:right}
+    .heart{position:fixed;bottom:-30px;font-size:22px;animation:rise linear forwards;pointer-events:none;opacity:.85}
+    @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>تغريد مختار (توتا) 🎂</h1>
+    <button id="openBtn" type="button">افتحي المفاجأة 🎁</button>
+    <div class="msg" id="msg">
+      حبيت أكون أول شخص يقولك كل سنة وأنتي طيبة، وكل سنة تعدي تعلّمك، والسنة اللي جاية تكون أحسن واحدة في الكون. وبتمنالك في المستقبل تكوني أحسن دكتورة مش في مصر بس، في العالم كله؛ علشان أنتي شخص غالي عليا جداً. وعايز أقولك إني بحبك ومقدرش أستغنى عنك، حتى لو مش مبين ده أو برزل عليكي أو أي حاجة بعملها وأنا معاكي؛ صدقيني كل ده علشان وأنا معاكي ببقا مش حاسس بنفسي، وكل مرة بكلمك فيها بحس إني بتولد من جديد. وبدعي كل يوم إنك تكوني من نصيبي يا أغلى شخص في حياتي 💕💖👸😘💞
+    </div>
+  </div>
+  <script>
+    const btn = document.getElementById('openBtn');
+    const msg = document.getElementById('msg');
+    btn.addEventListener('click', () => { msg.style.display = 'block'; btn.style.display = 'none'; });
+    const hearts = ['💕','💖','💞','💗'];
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.animationDuration = (4 + Math.random()*4) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 8000);
+    }, 450);
+  </script>
+</body>
+</html>
